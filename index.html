@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loren Moulds | Historian. Archivist. Technologist.</title>
+<meta name="description" content="Loren S. Moulds is a historian, archivist and technologist at the University of Virginia School of Law, working on AI-assisted approaches to archival collections.">
+<link rel="canonical" href="https://lorenmoulds.com/">
+<meta property="og:title" content="Loren Moulds">
+<meta property="og:description" content="Historian. Archivist. Technologist. Head of Digital Scholarship and Preservation at the University of Virginia School of Law.">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://lorenmoulds.com/">
+<meta property="og:image" content="https://lorenmoulds.com/images/loren-moulds.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f6f1e7;
+    --paper-2: #efe8da;
+    --card: #fffdf8;
+    --ink: #1c2321;
+    --muted: #5b6460;
+    --rule: #ddd4c2;
+    --accent: #0f5c56;
+    --accent-ink: #ffffff;
+    --warm: #b4532a;
+    --shadow: 0 1px 2px rgba(28, 35, 33, .05), 0 8px 24px rgba(28, 35, 33, .06);
+    --serif: "Newsreader", "Iowan Old Style", Charter, Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #121716;
+      --paper-2: #171d1c;
+      --card: #1c2423;
+      --ink: #ece7dc;
+      --muted: #a0aaa6;
+      --rule: #2c3634;
+      --accent: #6fc7bd;
+      --accent-ink: #0c1413;
+      --warm: #e08a5f;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 1rem/1.65 var(--sans);
+  }
+  .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem; }
+  a { color: var(--accent); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  h1, h2, h3, h4 { font-family: var(--serif); font-weight: 500; letter-spacing: -.012em; margin: 0; }
+  p { margin: 0 0 1rem; }
+
+  /* Top bar */
+  .top {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.75rem; }
+  .mark { font: 500 1.3rem/1 var(--serif); color: var(--ink); text-decoration: none; white-space: nowrap; }
+  .mark span { color: var(--warm); }
+  .top nav { display: flex; gap: 1.4rem; }
+  .top nav a { color: var(--ink); text-decoration: none; font-size: .92rem; white-space: nowrap; }
+  .top nav a:hover { color: var(--accent); }
+  @media (max-width: 40rem) {
+    .top nav { gap: .95rem; }
+    .top nav a.opt { display: none; }
+  }
+
+  /* Hero */
+  .hero { padding: 4.5rem 0 4rem; }
+  .hero .wrap { display: grid; grid-template-columns: 1.25fr .9fr; gap: 3.5rem; align-items: center; }
+  .eyebrow {
+    font: 600 .74rem/1.3 var(--sans); letter-spacing: .14em; text-transform: uppercase;
+    color: var(--warm); margin: 0 0 1.1rem;
+  }
+  .hero h1 { font-size: clamp(2.7rem, 6.2vw, 4.6rem); line-height: 1; margin-bottom: 1.5rem; }
+  .hero h1 span { display: block; }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .lede { font-size: 1.1rem; color: var(--muted); max-width: 34rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.75rem; }
+  .btn {
+    display: inline-block; padding: .62rem 1.15rem; border-radius: 999px;
+    border: 1px solid var(--rule); background: var(--card); color: var(--ink);
+    font: 600 .9rem/1.2 var(--sans); text-decoration: none;
+    transition: transform .15s ease, border-color .15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .btn.small { padding: .45rem .9rem; font-size: .82rem; }
+
+  .portrait { position: relative; max-width: 24rem; justify-self: end; width: 100%; }
+  .portrait::before {
+    content: ""; position: absolute; inset: 1.1rem -1.1rem -1.1rem 1.1rem;
+    border-radius: 1.25rem; background: var(--accent); opacity: .16;
+  }
+  .portrait img, .portrait .ph {
+    position: relative; display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover;
+    border-radius: 1.25rem; box-shadow: var(--shadow); background: var(--paper-2);
+  }
+  .portrait .ph { display: none; place-items: center; font: 500 5rem/1 var(--serif); color: var(--muted); }
+  .portrait.noimg img { display: none; }
+  .portrait.noimg .ph { display: grid; }
+
+  @media (max-width: 52rem) {
+    .hero { padding: 2.75rem 0 3rem; }
+    .hero .wrap { grid-template-columns: 1fr; gap: 2.5rem; }
+    .portrait { justify-self: start; max-width: 17rem; order: -1; }
+  }
+
+  /* Sections */
+  section.band { padding: 4.25rem 0; border-top: 1px solid var(--rule); }
+  section.alt { background: var(--paper-2); }
+  .head { margin-bottom: 2rem; }
+  .head h2 { font-size: clamp(1.9rem, 3.6vw, 2.5rem); line-height: 1.1; }
+  .head p { color: var(--muted); margin: .8rem 0 0; max-width: 44rem; }
+  .sub { font-size: 1.5rem; margin: 3rem 0 .5rem; }
+  .subnote { color: var(--muted); margin: 0 0 1.25rem; max-width: 44rem; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--rule); border-radius: 1rem;
+    padding: 1.5rem; box-shadow: var(--shadow);
+  }
+  .card h3 { font-size: 1.4rem; line-height: 1.22; margin-bottom: .6rem; text-wrap: pretty; }
+  .card p { color: var(--muted); font-size: .96rem; margin: 0 0 .8rem; }
+  .card p:last-child { margin-bottom: 0; }
+  .tag {
+    display: block; font: 600 .72rem/1.3 var(--sans); letter-spacing: .1em; text-transform: uppercase;
+    color: var(--warm); margin-bottom: .8rem;
+  }
+
+  /* AI work grid */
+  .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.1rem; }
+  @media (max-width: 52rem) { .grid2 { grid-template-columns: 1fr; } }
+  .proj { display: flex; flex-direction: column; }
+  .proj.wide { grid-column: 1 / -1; }
+  .proj.wide p { max-width: 52rem; }
+  .proj .links { margin-top: auto; padding-top: .6rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+
+  .principle .num { font: 500 .8rem/1 var(--sans); color: var(--warm); letter-spacing: .1em; display: block; margin-bottom: 1rem; }
+  .note {
+    margin-top: 1.75rem; padding: 1.25rem 1.5rem; border-left: 3px solid var(--accent);
+    background: var(--paper-2); border-radius: 0 .75rem .75rem 0; max-width: 52rem;
+  }
+  .note p { margin: 0; color: var(--ink); }
+
+  /* Lists of works */
+  .works { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1rem; }
+  .work { display: grid; grid-template-columns: 1fr auto; gap: 1.5rem; align-items: center; }
+  .work p { max-width: 46rem; }
+  .work .meta { font-size: .85rem; color: var(--warm); font-weight: 600; margin-bottom: .5rem; }
+  .work .btn { white-space: nowrap; }
+  @media (max-width: 40rem) { .work { grid-template-columns: 1fr; gap: 1rem; } .work .btn { justify-self: start; } }
+  .more { margin-top: 1.5rem; font-size: .95rem; }
+
+  /* Talks */
+  .feature { display: grid; grid-template-columns: 1.1fr .9fr; gap: 2.5rem; align-items: center; padding: 2rem; }
+  @media (max-width: 52rem) { .feature { grid-template-columns: 1fr; gap: 1.5rem; padding: 1.5rem; } }
+  .feature h3 { font-size: 1.7rem; }
+  blockquote {
+    margin: 0; padding-left: 1.25rem; border-left: 3px solid var(--accent);
+    font: italic 400 1.45rem/1.35 var(--serif); color: var(--ink); text-wrap: pretty;
+  }
+  .talks { list-style: none; margin: 1.75rem 0 0; padding: 0; }
+  .talks li {
+    display: grid; grid-template-columns: 8.5rem 1fr; gap: 1.25rem;
+    padding: 1rem 0; border-top: 1px solid var(--rule);
+  }
+  .talks .when { color: var(--muted); font-size: .88rem; font-variant-numeric: tabular-nums; padding-top: .15rem; }
+  .talks .when b { display: block; color: var(--warm); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; }
+  .talks .t { font: 500 1.15rem/1.3 var(--serif); display: block; }
+  .talks .v { color: var(--muted); font-size: .92rem; }
+  @media (max-width: 40rem) { .talks li { grid-template-columns: 1fr; gap: .2rem; } }
+
+  /* About */
+  .about { display: grid; grid-template-columns: 1.3fr .9fr; gap: 3rem; align-items: start; }
+  @media (max-width: 52rem) { .about { grid-template-columns: 1fr; gap: 2rem; } }
+  .about .prose p { font: 400 1.18rem/1.6 var(--serif); }
+  .side { display: grid; gap: 1.1rem; }
+  .side h3 { font-size: 1.25rem; margin-bottom: .9rem; }
+  .side ul { list-style: none; margin: 0; padding: 0; }
+  .side li { padding: .55rem 0; border-top: 1px solid var(--rule); font-size: .95rem; display: flex; gap: .9rem; }
+  .side li:first-child { border-top: 0; padding-top: 0; }
+  .side li:last-child { padding-bottom: 0; }
+  .side .yr { color: var(--muted); font-variant-numeric: tabular-nums; min-width: 2.6rem; }
+  .side .where { color: var(--muted); }
+
+  /* Contact */
+  .contact { text-align: center; }
+  .contact h2 { font-size: clamp(1.9rem, 3.6vw, 2.5rem); margin-bottom: .75rem; }
+  .contact p { color: var(--muted); max-width: 32rem; margin: 0 auto; }
+  .contact .actions { justify-content: center; }
+
+  footer { border-top: 1px solid var(--rule); padding: 1.75rem 0 2.5rem; color: var(--muted); font-size: .85rem; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top">Loren Moulds<span>.</span></a>
+    <nav aria-label="Sections">
+      <a href="#work">AI work</a>
+      <a href="#approach" class="opt">Approach</a>
+      <a href="#writing">Writing</a>
+      <a href="#talks" class="opt">Talks</a>
+      <a href="#about">About</a>
+      <a href="#contact" class="opt">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1><span>Historian.</span><span>Archivist.</span><span><em>Technologist.</em></span></h1>
+        <p class="lede">I lead digital scholarship and preservation at the UVA Law Library, where I use AI and computational tools to make archival collections readable, searchable, and open to new kinds of research.</p>
+        <div class="actions">
+          <a class="btn primary" href="#work">Recent AI work</a>
+          <a class="btn" href="#writing">Writing</a>
+          <a class="btn" href="https://www.law.virginia.edu/sites/default/files/documents/moulds.CV_.2026_0.pdf">Curriculum vitae</a>
+        </div>
+      </div>
+      <div class="portrait" id="portrait">
+        <img src="images/loren-moulds.jpg" alt="Loren Moulds" width="960" height="960"
+             onerror="document.getElementById('portrait').classList.add('noimg')">
+        <div class="ph" aria-hidden="true">LM</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="work">
+    <div class="wrap">
+      <div class="head">
+        <h2>Recent AI work</h2>
+        <p>Vision and language models can now read every page of an archival collection, at a scale no cataloging program has ever reached. These projects work at that frontier. They turn printed pleadings, index cards, institutional registers, and photographs into structured, searchable data, with every machine reading labeled and traceable to the page.</p>
+        <p>The work is generative: it produces new datasets, new ways into collections, and questions that could not be asked of an archive no one had read in full. Much of it grows out of <em>On the Books: AI-Assisted Collections</em>, a Mellon Foundation–funded project at UNC Chapel Hill, where I serve as co-principal investigator.</p>
+      </div>
+      <div class="grid2">
+
+        <article class="card proj wide">
+          <span class="tag">Printed legal records · 1757–1834</span>
+          <h3>Scottish Court of Session Papers</h3>
+          <p>The Session Papers are the printed pleadings of Scotland’s supreme civil court. UVA Law holds the largest collection outside the United Kingdom: 58 linear feet and about 3,200 cases.</p>
+          <p>In the summer of 2026, open-weight models running on university research computing made roughly 17,500 documents and 229,000 pages readable and searchable, with years of expert human cataloging as the anchor for every machine reading.</p>
+          <div class="links">
+            <a class="btn small" href="https://scos.law.virginia.edu/">Visit the archive</a>
+            <a class="btn small" href="https://uvalawlibrary.github.io/scos-modernization-site/">Project notes</a>
+          </div>
+        </article>
+
+        <article class="card proj">
+          <span class="tag">War crimes trial records · In progress</span>
+          <h3>Post-World War II war crimes trials</h3>
+          <p>The Law Library’s war crimes trial collections include the papers of Frank S. Tavenner, Jr. with official records of the International Military Tribunal for the Far East, 1945–1948, and the Von Bergen records.</p>
+          <p>The Session Papers framework is now being carried over to them, starting with the Tavenner papers, about 3,500 items and 20,000 pages: a better transcription of every page, description the original catalog never recorded, and search that reaches inside the documents.</p>
+        </article>
+
+        <article class="card proj">
+          <span class="tag">Federal records · In progress</span>
+          <h3>National Archives index cards</h3>
+          <p>A collaboration with a UVA historian to turn more than a million index cards held by the National Archives into structured, searchable data.</p>
+          <p>My part is the machinery: several vision models read each card on university computing, and every reading is kept beside the card image so the two can be compared. The historical findings belong to the scholarship still to come.</p>
+        </article>
+
+        <article class="card proj">
+          <span class="tag">Institutional history · In progress</span>
+          <h3>The Law School’s own record</h3>
+          <p>Course catalogs, faculty records, and matriculation records hold the history of who taught, what was taught, and who enrolled at UVA Law, from 1826 to the present.</p>
+          <p>I am turning these runs of institutional records into sourced, structured data, where each fact keeps a pointer to the document it came from and conflicting sources are kept side by side.</p>
+        </article>
+
+        <article class="card proj">
+          <span class="tag">Photographs · Pilot</span>
+          <h3>Backlogs of historical images</h3>
+          <p>A test with the Grand Rapids Public Museum’s glass plate negatives, roughly 3,900 plates showing the city between 1880 and 1920, ran three vision models over the digitized collection and set their descriptions side by side for curators to review.</p>
+          <p>We are building on that pilot to make tools for a common problem: large backlogs of historical and archival images that no one has had the time to describe.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="approach">
+    <div class="wrap">
+      <div class="head">
+        <h2>Approach</h2>
+        <p>The point of this work is not one archive. It is to make the tools, pipelines, and methods available to historians and humanists, so that a scholar or a small institution can read its own collections at scale without a vendor contract or a large grant. Four ideas shape how I build.</p>
+      </div>
+      <div class="grid2">
+        <article class="card principle">
+          <span class="num">01</span>
+          <h3>Collections as data</h3>
+          <p>A collection is something to compute with as well as something to look at. I treat descriptions, transcriptions, and machine readings as structured, versioned data: every machine-made field is labeled as such, and every result leads back to the page it came from.</p>
+        </article>
+        <article class="card principle">
+          <span class="num">02</span>
+          <h3>Minimal compute</h3>
+          <p>Use the smallest model and the least machinery that does the job well. Most archival reading can run on shared university research computing, which keeps the cost low enough that this work is within reach of a single project.</p>
+        </article>
+        <article class="card principle">
+          <span class="num">03</span>
+          <h3>Data sovereignty</h3>
+          <p>Collections should stay on infrastructure their stewards control. Sensitive and rights-restricted records do not have to leave the institution to be read, and decisions about how people in the records are described stay with archivists and curators.</p>
+        </article>
+        <article class="card principle">
+          <span class="num">04</span>
+          <h3>Open-weight models</h3>
+          <p>Production pipelines run on open-weight models an institution can host itself, with commercial models used as points of comparison. That makes the work reproducible, free of a vendor’s retirement schedule, and possible to run again when a better model arrives.</p>
+        </article>
+      </div>
+      <div class="note">
+        <p>I bring the same commitments to the American Historical Association’s Ad Hoc Committee on AI in History Research and Publications, on which I serve. The committee is exploring what AI means for historical research and publication and proposing guidelines and professional standards for the field.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="writing">
+    <div class="wrap">
+      <div class="head">
+        <h2>Writing</h2>
+        <p>Scholarship on handwritten text recognition, digital archives, and legal education, along with shorter essays on method.</p>
+      </div>
+
+      <ul class="works">
+        <li class="card work">
+          <div>
+            <div class="meta">Journal of Map &amp; Geography Libraries · 2026 · with Philip M. Herrington</div>
+            <h3>Reading the Register: Using AI-Assisted Handwritten Text Recognition (HTR) to Unlock the Hermitage Plantation Register of Guests</h3>
+            <p>A 159-page handwritten guest register from the Hermitage plantation near Savannah becomes a structured dataset of 7,343 visitors, 1933–1935, and a replicable method for drawing geospatial data out of handwritten records.</p>
+          </div>
+          <a class="btn" href="https://doi.org/10.1080/15420353.2026.2614780">Read</a>
+        </li>
+        <li class="card work">
+          <div>
+            <div class="meta">University of Virginia Press · 2025 · edited with Meggan Farrish Cashwell and Randall Flaherty</div>
+            <h3>Legal Education at the University of Virginia: Tradition and Transformation</h3>
+            <p>Two centuries in which UVA Law changed from a regional, segregated law school into a national leader in legal education.</p>
+          </div>
+          <a class="btn" href="https://www.law.virginia.edu/node/2194831">Details</a>
+        </li>
+        <li class="card work">
+          <div>
+            <div class="meta">Scottish Archives 24 · 2018 · with James Ambuske and Randall Flaherty</div>
+            <h3>Recovering Hidden Histories of Early America and the British Atlantic World with the Scottish Court of Session Records Digital Archive</h3>
+            <p>The essay that frames the Session Papers as a record of women and men, ordinary and powerful, across the British Atlantic world.</p>
+          </div>
+          <a class="btn" href="https://www.law.virginia.edu/scholarship/publication/james-ambuske/790346">Details</a>
+        </li>
+        <li class="card work">
+          <div>
+            <div class="meta">University of Minnesota Press · Forthcoming 2027</div>
+            <h3>Domestic Ideals and Civic Order: Caroline Bartlett Crane’s Everyman’s House</h3>
+            <p>A chapter in <em>The American Model Home: Design and Didactics</em>, edited by Elaine Stiles, Roger Williams, and Greg Castillo.</p>
+          </div>
+        </li>
+      </ul>
+
+      <h3 class="sub">On Computational History</h3>
+      <p class="subnote">Essays for <a href="https://computationalhistory.substack.com/">Computational History</a>, a Substack where historians trade AI methods and perspectives.</p>
+      <ul class="works">
+        <li class="card work">
+          <div>
+            <div class="meta">April 2026</div>
+            <h3>You Deserve The Cluster</h3>
+            <p>The case for running your historical collections through research computing, and why it costs less than you think.</p>
+          </div>
+          <a class="btn" href="https://computationalhistory.substack.com/p/you-deserve-the-cluster">Read</a>
+        </li>
+        <li class="card work">
+          <div>
+            <div class="meta">March 2026</div>
+            <h3>Reading for Structure</h3>
+            <p>It handled the reading; we handled the thinking.</p>
+          </div>
+          <a class="btn" href="https://computationalhistory.substack.com/p/reading-for-structure">Read</a>
+        </li>
+      </ul>
+
+      <p class="more">A full list is in the <a href="https://www.law.virginia.edu/sites/default/files/documents/moulds.CV_.2026_0.pdf">curriculum vitae</a> and on <a href="https://orcid.org/0000-0002-7434-9235">ORCID</a>.</p>
+    </div>
+  </section>
+
+  <section class="band" id="talks">
+    <div class="wrap">
+      <div class="head">
+        <h2>Talks</h2>
+      </div>
+
+      <div class="card feature">
+        <div>
+          <span class="tag">AI and History Conference · Johns Hopkins University · October 2026</span>
+          <h3>Finding the Gaps: Reading the Scottish Court of Session Papers at Scale</h3>
+          <p>The cost of machine reading has collapsed; the cost of expert judgment has not. The talk shows what follows from that for one archive: models used as readers rather than writers, machine work always labeled as machine work, and every pattern leading back to the page.</p>
+          <div class="actions" style="margin-top:1.1rem">
+            <a class="btn primary small" href="https://www.youtube.com/watch?v=kvmq8zStRtQ">Watch</a>
+            <a class="btn small" href="https://proflouishyman.github.io/ai_conference_2026/talks/S16.html">Chapters and transcript</a>
+          </div>
+        </div>
+        <blockquote>Every finding system is an act of archival authority. It decides who can be found, and by the same stroke, who cannot.</blockquote>
+      </div>
+
+      <ul class="talks">
+        <li>
+          <span class="when"><b>Upcoming</b>March 2027</span>
+          <span><span class="t">Tacit Knowledge, Institutional Memory, and Digital Tools</span><span class="v">Business History Conference, Mexico City</span></span>
+        </li>
+        <li>
+          <span class="when"><b>Upcoming</b>January 2027</span>
+          <span><span class="t">AI in Practice: Research, Teaching, and the Archive</span><span class="v">Demonstration and open discussion, American Historical Association Annual Meeting, New Orleans<br>Sponsored by the AHA Ad Hoc Committee on AI in Research and Publication</span></span>
+        </li>
+        <li>
+          <span class="when"><b>Upcoming</b>January 2027</span>
+          <span><span class="t">AI Workflows for Archival Collections</span><span class="v">Panel, American Historical Association Annual Meeting, New Orleans</span></span>
+        </li>
+        <li>
+          <span class="when"><b>Upcoming</b>December 2026</span>
+          <span><span class="t">Reading at Scale: SI Research Pipelines for Historical Collections</span><span class="v">Office of the Historian, U.S. Department of State</span></span>
+        </li>
+        <li>
+          <span class="when">September 2026</span>
+          <span><span class="t">Building the Engine: Infrastructure Lessons from AI Workflows for Archival Collections</span><span class="v">AI4LAM Fantastic Futures, Washington, DC</span></span>
+        </li>
+        <li>
+          <span class="when">January 2026</span>
+          <span><span class="t">Making AI Work for History: Tools, Workflows, and Research Possibilities in Archival Collections</span><span class="v">Panel and workshop, American Historical Association Annual Meeting, Chicago</span></span>
+        </li>
+        <li>
+          <span class="when">2025</span>
+          <span><span class="t">From Page to Data: Using AI-Assisted Technologies to Process Archival Collections</span><span class="v">ALISE webinar; Fred W. Smith National Library for the Study of George Washington; DAIC Summit, Richmond</span></span>
+        </li>
+        <li>
+          <span class="when">March 2025</span>
+          <span><span class="t">The Hermitage Plantation Register: A Case Study in AI-Assisted Handwritten Text Recognition for Historical Research</span><span class="v">The Future of Research in the Age of AI, American Historical Association symposium, Montana State University</span></span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band alt" id="about">
+    <div class="wrap">
+      <div class="head"><h2>About</h2></div>
+      <div class="about">
+        <div class="prose">
+          <p>Loren S. Moulds is the head of digital scholarship and preservation and digital collections librarian at the University of Virginia School of Law, where he has worked since 2011. He leads the Law Library’s digital scholarship projects and oversees the preservation and accessibility of its archival and digital collections. He is a member of the University’s general faculty.</p>
+          <p>A historian of twentieth-century American political development, he received his Ph.D. in history from the University of Virginia and holds an M.S.I.S. in digital archives and data management from the University of Tennessee, Knoxville.</p>
+          <p>His current research explores how AI and computational tools can unlock and interpret archival materials at scale, broadening access to historical collections and opening new avenues for inquiry.</p>
+        </div>
+        <aside class="side">
+          <div class="card">
+            <h3>Education</h3>
+            <ul>
+              <li><span class="yr">2025</span><span>M.S.I.S. <span class="where">· University of Tennessee, Knoxville</span></span></li>
+              <li><span class="yr">2014</span><span>Ph.D., History <span class="where">· University of Virginia</span></span></li>
+              <li><span class="yr">2006</span><span>M.A., History <span class="where">· University of Virginia</span></span></li>
+              <li><span class="yr">2004</span><span>B.A., English &amp; American Studies <span class="where">· Kalamazoo College</span></span></li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Recognition</h3>
+            <ul>
+              <li><span class="yr">2025</span><span>Data Analytics Resource Award <span class="where">· University of Virginia</span></span></li>
+              <li><span class="yr">2025</span><span>On the Books: AI-Assisted Collections, co-PI <span class="where">· Mellon Foundation</span></span></li>
+              <li><span class="yr">2023</span><span>Modeling a Racial Caste System <span class="where">· Mellon Foundation</span></span></li>
+              <li><span class="yr">2021</span><span>Lapidus Initiative Digital Collections Fellowship <span class="where">· Omohundro Institute</span></span></li>
+              <li><span class="yr">2020</span><span>C. Herbert Finch Online Publication Award</span></li>
+              <li><span class="yr">2019</span><span>Mary L. Dudziak Digital Legal History Prize <span class="where">· American Society for Legal History</span></span></li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Elsewhere</h3>
+            <ul>
+              <li><a href="https://www.law.virginia.edu/faculty/directory/administration/lsm3n/lsm3n">UVA Law profile</a></li>
+              <li><a href="https://orcid.org/0000-0002-7434-9235">ORCID</a></li>
+              <li><a href="https://computationalhistory.substack.com/">Computational History</a></li>
+              <li><a href="https://www.law.virginia.edu/sites/default/files/documents/moulds.CV_.2026_0.pdf">Curriculum vitae (PDF)</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="band contact" id="contact">
+    <div class="wrap">
+      <h2>Get in touch</h2>
+      <p>For questions about the collections, digital projects, or collaboration, email is best.</p>
+      <div class="actions">
+        <a class="btn primary" href="mailto:moulds@law.virginia.edu">moulds@law.virginia.edu</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Loren Moulds</span>
+    <span>Charlottesville, Virginia</span>
+  </div>
+</footer>
+
+</body>
+</html>
